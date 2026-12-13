@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tolzy Campus Cup | FC 27 Competition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Teko:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="hero-wrapper" id="home">
+    <!-- Background Video + Dark Legibility Scrim -->
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+        <source src="hero-video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-scrim"></div>
+    </div>
+
+    <!-- Top Navigation Bar (Brand Left, Links & Actions Right) -->
+    <nav class="navbar" aria-label="Primary Navigation">
+      <div class="nav-container">
+        <a href="#home" class="brand">
+          <span class="tolzy-wordmark">TOLZY</span>
+          <span class="brand-sub">CAMPUS CUP</span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="navMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="navMenu">
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#format">Match format</a></li>
+            <li><a href="#fixtures">Fixtures</a></li>
+            <li><a href="#standings">Standings</a></li>
+            <li><a href="#stats">Stats</a></li>
+            <li><a href="#prize-pool">Prize Pool</a></li>
+          </ul>
+          <!-- In the top navbar (.nav-actions): -->
+          <div class="nav-actions">
+            <a href="#register" class="btn btn-register">Register</a>
+            <a href="admin.html" class="btn btn-admin" id="adminBtn">Admin</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Centrally Aligned Hero Content -->
+    <div class="hero-content">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">FC 27 CAMPUS SHOWDOWN • ILORIN</p>
+        <h1 class="hero-title">ONE LEAGUE. ONE TROPHY. <span style="color: #facc15;">ONE CHAMPION.</span> </h1>
+        <p class="hero-subtitle">
+          Compete against the best gamers, climb the league table, secure your place in the top 8 and fight your way to
+          the final.
+        </p>
+        <div class="hero-cta-wrap">
+          <a href="#register" class="btn btn-hero">Claim Your Slot</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 2: Match Format -->
+    <section class="white-section format-section" id="format" aria-labelledby="formatHeading">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">TOURNAMENT STRUCTURE</p>
+          <h2 id="formatHeading" class="section-title">MATCH FORMAT</h2>
+          <p class="section-lead">
+            Every buy-in earns real minutes on the sticks. Climb the table, survive single-leg
+            elimination, and fight for every naira on the podium.
+          </p>
+        </div>
+
+        <div class="format-grid">
+          <article class="format-card">
+            <span class="stage-pill">STAGE 1</span>
+            <h3 class="format-card-title">League Phase</h3>
+            <p class="format-card-copy">
+              Every player faces three different opponents in a single league table. Earn 3 points for a win, 1 for a
+              draw and 0 for a loss. Only the top 8 advance to the knockouts.
+            </p>
+          </article>
+
+          <article class="format-card">
+            <span class="stage-pill">STAGE 2</span>
+            <h3 class="format-card-title">Qualification &amp; Knockout</h3>
+            <p class="format-card-copy">
+              The top 8 battle through quarter-finals and semi-finals, played over two legs (home and away). Aggregate
+              scores determine who advances, with a deciding match if scores are level.
+            </p>
+          </article>
+
+          <article class="format-card">
+            <span class="stage-pill">STAGE 3</span>
+            <h3 class="format-card-title">3rd Place &amp; Final</h3>
+            <p class="format-card-copy">
+              Semi-final losers compete for third place, while the finalists face off in a Best of 3 Grand Final. One
+              last battle to claim the trophy, cash prize and ultimate bragging rights.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="section-container">
+        <hr />
+      </div>
+    </div>
+
+    <!-- SECTION 3: Match Fixtures -->
+    <section class="white-section fixtures-section" id="fixtures" aria-labelledby="fixturesHeading">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">OFFICIAL SCHEDULE BOARD</p>
+          <h2 id="fixturesHeading" class="section-title">MATCH FIXTURES</h2>
+          <p class="section-lead">
+            No gamers are registered yet—pairing, clubs, and kickoff times will lock in once the
+            bracket draw goes live.
+          </p>
+        </div>
+
+        <div class="fixtures-board" id="fixturesBoard">
+          <div class="fixture-row" role="group" aria-label="Fixture 1: TBD versus TBD">
+            <div class="fixture-sides">
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+
+              <span class="fixture-vs" aria-hidden="true">VS</span>
+
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+            </div>
+            <div class="fixture-time-panel">
+              <span class="fixture-time-date">TBD</span>
+              <span class="fixture-time-clock">TBD</span>
+            </div>
+          </div>
+
+          <div class="fixture-row" role="group" aria-label="Fixture 2: TBD versus TBD">
+            <div class="fixture-sides">
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+
+              <span class="fixture-vs" aria-hidden="true">VS</span>
+
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+            </div>
+            <div class="fixture-time-panel">
+              <span class="fixture-time-date">TBD</span>
+              <span class="fixture-time-clock">TBD</span>
+            </div>
+          </div>
+
+          <div class="fixture-row" role="group" aria-label="Fixture 3: TBD versus TBD">
+            <div class="fixture-sides">
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+
+              <span class="fixture-vs" aria-hidden="true">VS</span>
+
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+            </div>
+            <div class="fixture-time-panel">
+              <span class="fixture-time-date">TBD</span>
+              <span class="fixture-time-clock">TBD</span>
+            </div>
+          </div>
+
+          <div class="fixture-row" role="group" aria-label="Fixture 4: TBD versus TBD">
+            <div class="fixture-sides">
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+
+              <span class="fixture-vs" aria-hidden="true">VS</span>
+
+              <div class="fixture-competitor">
+                <span class="club-emblem-slot" aria-hidden="true">FC</span>
+                <span class="competitor-tag">TBD</span>
+                <span class="competitor-club">TBD</span>
+              </div>
+            </div>
+            <div class="fixture-time-panel">
+              <span class="fixture-time-date">TBD</span>
+              <span class="fixture-time-clock">TBD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="section-container">
+        <hr />
+      </div>
+    </div>
+
+    <!-- SECTION 4: Standings -->
+    <section class="white-section standings-section" id="standings" aria-labelledby="standingsHeading">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">LEAGUE PHASE TABLE</p>
+          <h2 id="standingsHeading" class="section-title">STANDINGS</h2>
+          <p class="section-lead">
+            Top 8 advance to the knockouts, with gold, silver, and bronze podium spots on the line.
+            Filter rankings by points, goals scored, or goals conceded as matches are logged.
+          </p>
+        </div>
+
+        <div class="standings-toolbar">
+          <div class="standings-filters" role="group" aria-label="Sort standings by stat">
+            <button type="button" class="filter-btn is-active" data-sort="pts">Points</button>
+            <button type="button" class="filter-btn" data-sort="gf">Goals Scored</button>
+            <button type="button" class="filter-btn" data-sort="ga">Goals Conceded</button>
+          </div>
+
+          <div class="standings-legend" aria-label="Table zone legend">
+            <span class="zone-chip is-top8">Top 8 Knockout</span>
+          </div>
+        </div>
+
+        <div class="standings-card">
+          <div class="table-responsive">
+            <table class="league-table">
+              <thead>
+                <tr>
+                  <th scope="col">POS</th>
+                  <th scope="col">Gamer</th>
+                  <th scope="col">Club</th>
+                  <th scope="col" class="num">MP</th>
+                  <th scope="col" class="num">W</th>
+                  <th scope="col" class="num">D</th>
+                  <th scope="col" class="num">L</th>
+                  <th scope="col" class="num">GF</th>
+                  <th scope="col" class="num">GA</th>
+                  <th scope="col" class="num">GD</th>
+                  <th scope="col" class="num">PTS</th>
+                </tr>
+              </thead>
+              <tbody id="standingsBody">
+                <tr class="empty-row">
+                  <td colspan="11">No standings data yet. Registered gamers and match results will appear here.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="section-container">
+        <hr />
+      </div>
+    </div>
+
+    <!-- SECTION 5: Tournament Stats -->
+    <section class="white-section stats-section" id="stats" aria-labelledby="statsHeading">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">TOURNAMENT LEADERS</p>
+          <h2 id="statsHeading" class="section-title">STATS</h2>
+          <p class="section-lead">
+            Top 3 performers across match rating per game, attacking firepower, and defensive
+            discipline.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <!-- Card 1: Best Team (Rating Per Game) -->
+          <article class="stat-leader-card">
+            <div class="stat-card-head">
+              <span class="stat-card-badge">RATING / GAME</span>
+              <h3 class="stat-card-title">Best Team</h3>
+            </div>
+            <ol class="stat-rank-list" id="statBestTeamList">
+              <li class="stat-empty">No matches played yet.</li>
+            </ol>
+          </article>
+
+          <!-- Card 2: Goals Scored -->
+          <article class="stat-leader-card">
+            <div class="stat-card-head">
+              <span class="stat-card-badge">ATTACKING</span>
+              <h3 class="stat-card-title">Goals Scored</h3>
+            </div>
+            <ol class="stat-rank-list" id="statGoalsScoredList">
+              <li class="stat-empty">No matches played yet.</li>
+            </ol>
+          </article>
+
+          <!-- Card 3: Goals Conceded -->
+          <article class="stat-leader-card">
+            <div class="stat-card-head">
+              <span class="stat-card-badge">DEFENSIVE</span>
+              <h3 class="stat-card-title">Goals Conceded</h3>
+            </div>
+            <ol class="stat-rank-list" id="statGoalsConcededList">
+              <li class="stat-empty">No matches played yet.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Prize Pool -->
+    <section class="prize-section" id="prize-pool" aria-labelledby="prizePoolHeading">
+      <div class="section-container">
+        <div class="section-head prize-head">
+          <p class="prize-kicker">₦20,000 TOTAL CASH POOL • ₦2,000 ENTRY FEE</p>
+          <h2 id="prizePoolHeading" class="prize-section-title">PRIZE POOL</h2>
+          <p class="prize-lead">
+            The cup goes to the champion, and the ₦20,000 prize pool is split across the top three
+            finishers, with a 3rd-Place Final deciding bronze.
+          </p>
+        </div>
+
+        <div class="podium-cards-grid">
+          <!-- 2nd Place (Left on Desktop) -->
+          <article class="prize-capsule is-silver" aria-label="2nd Place Prize: ₦6,000">
+            <span class="prize-place-label">2ND PLACE</span>
+            <h3 class="prize-amount">₦6,000</h3>
+            <p class="prize-sub">Grand Final Runner-Up</p>
+
+            <div class="trophy-cup-wrap" aria-hidden="true">
+              <svg class="trophy-cup-svg" viewBox="0 0 120 104" role="presentation">
+                <path d="M28 18 H14 C14 38 24 48 36 51" fill="none" stroke="#cbd5e1" stroke-width="6"
+                  stroke-linecap="round" />
+                <path d="M92 18 H106 C106 38 96 48 84 51" fill="none" stroke="#cbd5e1" stroke-width="6"
+                  stroke-linecap="round" />
+                <path d="M32 14 H88 V44 C88 62 75 73 60 73 C45 73 32 62 32 44 Z" fill="url(#silverCupGrad)" />
+                <rect x="54" y="73" width="12" height="14" fill="#94a3b8" />
+                <rect x="38" y="87" width="44" height="9" rx="4" fill="#e2e8f0" />
+                <circle cx="60" cy="43" r="14" fill="#0f172a" opacity="0.28" />
+                <text x="60" y="49" text-anchor="middle" fill="#0f172a" font-family="Barlow Condensed, sans-serif"
+                  font-weight="900" font-size="24">
+                  2
+                </text>
+                <defs>
+                  <linearGradient id="silverCupGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#94a3b8" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 1st Place Champion Cup (Center Elevated on Desktop) -->
+          <article class="prize-capsule is-gold is-champion" aria-label="1st Place Prize: ₦10,000">
+            <span class="prize-place-label">1ST PLACE • THE CUP</span>
+            <h3 class="prize-amount">₦10,000</h3>
+            <p class="prize-sub">Campus Cup Champion</p>
+
+            <div class="trophy-cup-wrap" aria-hidden="true">
+              <svg class="trophy-cup-svg" viewBox="0 0 120 104" role="presentation">
+                <path d="M28 18 H12 C12 40 23 51 36 53" fill="none" stroke="#facc15" stroke-width="6.5"
+                  stroke-linecap="round" />
+                <path d="M92 18 H108 C108 40 97 51 84 53" fill="none" stroke="#facc15" stroke-width="6.5"
+                  stroke-linecap="round" />
+                <path d="M30 13 H90 V45 C90 64 76 75 60 75 C44 75 30 64 30 45 Z" fill="url(#goldCupGrad)" />
+                <rect x="53" y="75" width="14" height="14" fill="#ca8a04" />
+                <rect x="35" y="89" width="50" height="10" rx="4" fill="#fde047" />
+                <circle cx="60" cy="44" r="15" fill="#422006" opacity="0.22" />
+                <text x="60" y="51" text-anchor="middle" fill="#422006" font-family="Barlow Condensed, sans-serif"
+                  font-weight="900" font-size="26">
+                  1
+                </text>
+                <defs>
+                  <linearGradient id="goldCupGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="55%" stop-color="#facc15" />
+                    <stop offset="100%" stop-color="#ca8a04" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 3rd Place (Right on Desktop) -->
+          <article class="prize-capsule is-bronze" aria-label="3rd Place Prize: ₦4,000">
+            <span class="prize-place-label">3RD PLACE</span>
+            <h3 class="prize-amount">₦4,000</h3>
+            <p class="prize-sub">3rd-Place Final Winner</p>
+
+            <div class="trophy-cup-wrap" aria-hidden="true">
+              <svg class="trophy-cup-svg" viewBox="0 0 120 104" role="presentation">
+                <path d="M28 18 H14 C14 38 24 48 36 51" fill="none" stroke="#fb923c" stroke-width="6"
+                  stroke-linecap="round" />
+                <path d="M92 18 H106 C106 38 96 48 84 51" fill="none" stroke="#fb923c" stroke-width="6"
+                  stroke-linecap="round" />
+                <path d="M32 14 H88 V44 C88 62 75 73 60 73 C45 73 32 62 32 44 Z" fill="url(#bronzeCupGrad)" />
+                <rect x="54" y="73" width="12" height="14" fill="#9a3412" />
+                <rect x="38" y="87" width="44" height="9" rx="4" fill="#fdba74" />
+                <circle cx="60" cy="43" r="14" fill="#431407" opacity="0.24" />
+                <text x="60" y="49" text-anchor="middle" fill="#431407" font-family="Barlow Condensed, sans-serif"
+                  font-weight="900" font-size="24">
+                  3
+                </text>
+                <defs>
+                  <linearGradient id="bronzeCupGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fdba74" />
+                    <stop offset="100%" stop-color="#c2410c" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 7: Registration -->
+    <section class="white-section register-section" id="register" aria-labelledby="registerHeading">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">₦2,000 ENTRY • LIMITED SLOTS</p>
+          <h2 id="registerHeading" class="section-title">REGISTER FOR TOLZY CAMPUS CUP</h2>
+          <p class="section-lead">
+            Submit your details to reserve your slot for the ₦20,000 prize pool. Organizers will
+            reach out on WhatsApp with ₦2,000 payment instructions and matchday kickoff times.
+          </p>
+        </div>
+
+        <div class="register-card">
+          <form class="register-form" id="registrationForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="gamerTag">Gamer Tag / Nickname</label>
+                <input type="text" id="gamerTag" name="gamerTag" placeholder="e.g. KolaStriker" maxlength="24"
+                  required />
+              </div>
+
+              <div class="form-field">
+                <label for="whatsappNumber">WhatsApp Number</label>
+                <input type="tel" id="whatsappNumber" name="whatsappNumber" placeholder="e.g. 0803 000 0000" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="fcClub">Preferred FC 27 Club</label>
+              <input type="text" id="fcClub" name="fcClub" placeholder="e.g. Real Madrid, Arsenal, PSG" maxlength="40"
+                required />
+            </div>
+
+            <div class="entry-summary-box">
+              <div>
+                <span class="entry-label">REGISTRATION FEE</span>
+                <strong class="entry-value">₦2,000 per player</strong>
+              </div>
+              <span class="entry-note">3rd-Place Final &amp; Top-3 Cash Split Included</span>
+            </div>
+
+            <button type="submit" class="btn btn-register-submit">Submit Registration</button>
+
+            <p class="form-feedback" id="registrationFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 8: Footer -->
+  <footer class="site-footer">
+    <div class="section-container footer-inner">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand">
+          <span class="tolzy-wordmark">TOLZY</span>
+          <span class="brand-sub">CAMPUS CUP</span>
+        </a>
+        <p class="footer-tagline">
+          FC 27 competition built for gamers across Nigeria. ₦2,000 registration, ₦20,000 prize
+          pool, and real matchday vibe.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-heading">TOURNAMENT</h3>
+        <ul class="footer-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#format">Match Format</a></li>
+          <li><a href="#fixtures">Fixtures</a></li>
+          <li><a href="#standings">Standings</a></li>
+          <li><a href="#stats">Stats</a></li>
+          <li><a href="#prize-pool">Prize Pool</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-heading">PLAYER DESK</h3>
+        <ul class="footer-list">
+          <li><a href="#register">Register Now</a></li>
+          <li><a href="admin.html" id="footerAdminLink">Admin Panel</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="section-container footer-bottom-inner">
+        <span>&copy; 2026 Tolzy Campus Cup. All rights reserved.</span>
+        <span>FC 27 Campus Showdown • Ilorin • Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="main.js"></script>
+</body>
+
+</html>
