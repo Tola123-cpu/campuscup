@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Tolzy Campus Cup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Teko:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="tolzy-wordmark">TOLZY</span>
+        <span class="brand-sub">ADMIN PANEL</span>
+      </a>
+      <div class="admin-topbar-actions">
+        <a href="index.html" class="btn btn-register">Public Site</a>
+        <button type="button" class="btn btn-admin hidden" id="lockAdminBtn">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PIN Gate -->
+  <section class="pin-gate-wrap" id="pinGate" aria-labelledby="pinHeading">
+    <p class="section-kicker">ORGANIZER ACCESS</p>
+    <h1 id="pinHeading" class="admin-panel-title">UNLOCK ADMIN PANEL</h1>
+    <form class="admin-stack" id="pinForm">
+      <div>
+        <label for="pinInput">Organizer PIN</label>
+        <input
+          type="password"
+          id="pinInput"
+          placeholder="Enter PIN (Default: 2027)"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-register-submit">Unlock Admin Panel</button>
+      <p class="form-feedback" id="pinFeedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- Admin Workspace -->
+  <main class="admin-main hidden" id="adminWorkspace">
+    <!-- 1. Generate & Schedule Fixtures -->
+    <section class="admin-panel-card" aria-labelledby="randomFixtureHeading">
+      <h2 id="randomFixtureHeading" class="admin-panel-title">1. Generate &amp; Schedule Fixtures</h2>
+
+      <div class="admin-stack">
+        <div>
+          <label for="randomKickoffInput">Default Local Kickoff Time for Auto-Generated Ties</label>
+          <input type="datetime-local" id="randomKickoffInput" />
+        </div>
+        <button type="button" class="btn btn-secondary-action" id="generateRandomFixturesBtn">
+          Generate Random Fixtures (Unordered)
+        </button>
+      </div>
+
+      <form class="admin-stack manual-fx-box" id="adminFixtureForm">
+        <h3 class="admin-sub-heading" id="fixtureFormModeLabel">Add / Edit Single Fixture</h3>
+
+        <div>
+          <label for="fxHomeSelect">Home Gamer</label>
+          <select id="fxHomeSelect" required></select>
+        </div>
+        <div>
+          <label for="fxAwaySelect">Away Gamer</label>
+          <select id="fxAwaySelect" required></select>
+        </div>
+        <div>
+          <label for="fxLocalTimeInput">Local Match Date &amp; Time</label>
+          <input type="datetime-local" id="fxLocalTimeInput" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="fxPublishedCheckbox" checked />
+          <span>Publish to Public Site</span>
+        </label>
+
+        <div class="inline-btn-row">
+          <button type="submit" class="btn btn-register-submit" id="saveFixtureBtn">
+            Save &amp; Publish Fixture
+          </button>
+          <button type="button" class="btn btn-admin-light hidden" id="cancelEditFixtureBtn">
+            Cancel Edit
+          </button>
+        </div>
+        <p class="form-feedback" id="adminFixtureFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- 2. Scoreline-Only Match Result Logger -->
+    <section class="admin-panel-card" aria-labelledby="scoreHeading">
+      <h2 id="scoreHeading" class="admin-panel-title">
+        2. Log Match Scoreline (Points &amp; GD Calculated Automatically)
+      </h2>
+      <form class="admin-stack" id="adminScoreForm">
+        <div>
+          <label for="scoreFixtureSelect">Select Fixture</label>
+          <select id="scoreFixtureSelect"></select>
+        </div>
+        <div class="score-pair-row">
+          <div>
+            <label id="homeScoreLabel" for="homeGoalsInput">Home Goals</label>
+            <input type="number" id="homeGoalsInput" min="0" max="50" value="0" required />
+          </div>
+          <span class="vs-divider" aria-hidden="true">VS</span>
+          <div>
+            <label id="awayScoreLabel" for="awayGoalsInput">Away Goals</label>
+            <input type="number" id="awayGoalsInput" min="0" max="50" value="0" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-register-submit">
+          Save Scoreline &amp; Update Table
+        </button>
+        <p class="form-feedback" id="adminScoreFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- 3. Players & Computed Standings -->
+    <section class="admin-panel-card" aria-labelledby="playersTableHeading">
+      <div class="admin-toolbar-row">
+        <h2 id="playersTableHeading" class="admin-panel-title">
+          3. Players &amp; Computed Standings (Points Read-Only)
+        </h2>
+        <div class="action-cell-group">
+          <button type="button" class="btn-edit-sm" id="adminExportCsvBtn">Export Players (.CSV)</button>
+          <button type="button" class="btn-danger-sm" id="clearAllDataBtn">Reset All Data</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="league-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Gamer</th>
+              <th>Club</th>
+              <th>WhatsApp</th>
+              <th class="num">MP</th>
+              <th class="num">W</th>
+              <th class="num">D</th>
+              <th class="num">L</th>
+              <th class="num">GF</th>
+              <th class="num">GA</th>
+              <th class="num">GD</th>
+              <th class="num">PTS</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="adminPlayersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Fixtures List -->
+    <section class="admin-panel-card" aria-labelledby="fixturesTableHeading">
+      <h2 id="fixturesTableHeading" class="admin-panel-title">4. Fixtures Manager (Edit / Delete)</h2>
+      <div class="table-responsive">
+        <table class="league-table">
+          <thead>
+            <tr>
+              <th>Home</th>
+              <th>Score / Status</th>
+              <th>Away</th>
+              <th>Local Time</th>
+              <th>Published</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminFixturesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
