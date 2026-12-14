@@ -148,7 +148,7 @@
       if (entered === ORGANIZER_PIN) {
         setUnlocked(true);
       } else if (pinFeedback) {
-        pinFeedback.textContent = "Incorrect PIN. Default organizer PIN is 2027.";
+        pinFeedback.textContent = "Incorrect PIN. Try again.";
         pinFeedback.classList.add("is-error");
       }
     });
@@ -250,7 +250,7 @@
       if (adminPlayersBody) {
         if (rows.length === 0) {
           adminPlayersBody.innerHTML =
-            '<tr><td colspan="13">No registered players yet. Register a gamer on index.html (via Live Server) and they will appear here at 0 PTS.</td></tr>';
+            '<tr><td colspan="13">No registered players yet. Register a gamer on index.html and they will appear here at 0 PTS.</td></tr>';
         } else {
           adminPlayersBody.innerHTML = rows
             .map((r, idx) => {
@@ -321,6 +321,7 @@
 
     scoreFixtureSelect?.addEventListener("change", updateScoreLabels);
 
+    // Randomly Auto-Generate Fixtures: Max 3 matches against 3 different opponents per player
     document.getElementById("generateRandomFixturesBtn")?.addEventListener("click", () => {
       const fb = document.getElementById("adminFixtureFeedback");
       fb?.classList.remove("is-error", "is-success");
@@ -334,14 +335,51 @@
         return;
       }
 
+      const MAX_MATCHES_PER_PLAYER = 3;
+      const players = [...data.players];
+
+      for (let i = players.length - 1; i > 0; i -= 1) {
+        const randIdx = Math.floor(Math.random() * (i + 1));
+        [players[i], players[randIdx]] = [players[randIdx], players[i]];
+      }
+
+      const matchCount = new Map(players.map((p) => [p.id, 0]));
+      const opponentsPlayed = new Map(players.map((p) => [p.id, new Set()]));
       const pairs = [];
-      for (let i = 0; i < data.players.length; i += 1) {
-        for (let j = i + 1; j < data.players.length; j += 1) {
-          const flip = Math.random() < 0.5;
+
+      for (let i = 0; i < players.length; i += 1) {
+        const p1 = players[i];
+        if (matchCount.get(p1.id) >= MAX_MATCHES_PER_PLAYER) continue;
+
+        const candidates = players.filter(
+          (p2) =>
+            p2.id !== p1.id &&
+            matchCount.get(p2.id) < MAX_MATCHES_PER_PLAYER &&
+            !opponentsPlayed.get(p1.id).has(p2.id)
+        );
+
+        for (let k = candidates.length - 1; k > 0; k -= 1) {
+          const r = Math.floor(Math.random() * (k + 1));
+          [candidates[k], candidates[r]] = [candidates[r], candidates[k]];
+        }
+
+        candidates.sort((a, b) => matchCount.get(a.id) - matchCount.get(b.id));
+
+        for (let j = 0; j < candidates.length; j += 1) {
+          if (matchCount.get(p1.id) >= MAX_MATCHES_PER_PLAYER) break;
+          const p2 = candidates[j];
+          if (matchCount.get(p2.id) >= MAX_MATCHES_PER_PLAYER) continue;
+
+          const homeFirst = Math.random() < 0.5;
           pairs.push({
-            homeId: flip ? data.players[j].id : data.players[i].id,
-            awayId: flip ? data.players[i].id : data.players[j].id
+            homeId: homeFirst ? p1.id : p2.id,
+            awayId: homeFirst ? p2.id : p1.id
           });
+
+          matchCount.set(p1.id, matchCount.get(p1.id) + 1);
+          matchCount.set(p2.id, matchCount.get(p2.id) + 1);
+          opponentsPlayed.get(p1.id).add(p2.id);
+          opponentsPlayed.get(p2.id).add(p1.id);
         }
       }
 
@@ -370,8 +408,8 @@
       writeData(data);
       if (fb) {
         fb.textContent = hasKickoff
-          ? `Generated ${pairs.length} random fixtures and published with local kickoff time.`
-          : `Generated ${pairs.length} random fixtures. Set kickoff times and publish each fixture.`;
+          ? `Generated ${pairs.length} random fixtures (max 3 opponents per player) and published.`
+          : `Generated ${pairs.length} random fixtures (max 3 opponents per player). Set kickoff times and publish.`;
         fb.classList.add("is-success");
       }
       refreshAdminDashboard();
